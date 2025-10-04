@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alarm-clock-gui"
+version = "0.1.0"
+description = "A clean, testable Tkinter Alarm Clock (24-hour) with daily repeats and snooze."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+  { name = "Mobin Yousefi", email = "example@example.com" }
+]
+keywords = ["alarm", "clock", "tkinter", "gui", "productivity"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Desktop Environment",
+]
+
+dependencies = [
+  # tkinter ships with CPython; listed here for clarity only (no PyPI package).
+]
+
+[project.optional-dependencies]
+sound = ["simpleaudio>=1.0.0"]
+
+[project.urls]
+Homepage = "https://github.com/mobinyousefi-cs"
+Issues = "https://github.com/mobinyousefi-cs/alarm-clock-gui/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+alarm_clock = ["resources/*"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I"]
+fix = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
